@@ -1,19 +1,19 @@
 import {
   siCplusplus,
   siDocker,
-  siExpress,
-  siGit,
+  siFastapi,
+  siGo,
+  siGooglecloud,
   siGooglegemini,
-  siJavascript,
   siMongodb,
+  siNextdotjs,
   siNodedotjs,
   siOpenjdk,
+  siPostgresql,
   siPython,
   siReact,
   siSpringboot,
   siTypescript,
-  siVercel,
-  siVite,
 } from "simple-icons";
 
 export type SkillIcon = {
@@ -28,9 +28,74 @@ export type SkillIcon = {
 // hover-driven keyboard interaction. Taglines live in the i18n dictionary
 // under `keyboard.taglines.<slug>`.
 export const SKILLS_GRID: readonly (readonly SkillIcon[])[] = [
-  [siCplusplus, siOpenjdk, siPython, siTypescript, siJavascript],
-  [siReact, siNodedotjs, siExpress, siSpringboot, siVite],
-  [siMongodb, siDocker, siGit, siGooglegemini, siVercel],
+  [siCplusplus, siOpenjdk, siPython, siTypescript, siGo],
+  [siReact, siNextdotjs, siNodedotjs, siFastapi, siSpringboot],
+  [siPostgresql, siMongodb, siDocker, siGooglecloud, siGooglegemini],
 ] as const;
 
 export const SKILLS_FLAT: readonly SkillIcon[] = SKILLS_GRID.flat();
+
+export type SkillCategory = {
+  title: string;
+  items: readonly string[];
+};
+
+export const SKILL_CATEGORIES: readonly SkillCategory[] = [
+  {
+    title: "Languages",
+    items: ["C++", "Java", "Python", "TypeScript", "JavaScript", "Go", "SQL", "Bash"],
+  },
+  {
+    title: "Frameworks & Databases",
+    items: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Spring Boot",
+      "MongoDB",
+      "SQLAlchemy",
+      "PostgreSQL",
+    ],
+  },
+  {
+    title: "System Design",
+    items: [
+      "Distributed Systems",
+      "Microservices",
+      "Scalability & Load Balancing",
+      "Caching",
+      "Replication & Sharding",
+      "Message Queues",
+      "Asynchronous Processing",
+      "Fault Tolerance",
+      "REST/GraphQL APIs",
+    ],
+  },
+  {
+    title: "Agentic AI & Developer AI",
+    items: [
+      "LLM APIs (OpenAI, Gemini, Groq)",
+      "Model Context Protocol (MCP)",
+      "MCP Servers",
+      "AI Coding Agents (Codex, GitHub Copilot)",
+      "RAG Fundamentals",
+      "scikit-learn",
+    ],
+  },
+  {
+    title: "Cloud & Tools",
+    items: [
+      "Docker",
+      "Docker Compose",
+      "GCP",
+      "Vercel",
+      "Render",
+      "Git",
+      "CI/CD",
+      "Chrome Extensions (MV3)",
+      "NPM Publishing",
+    ],
+  },
+];

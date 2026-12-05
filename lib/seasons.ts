@@ -22,7 +22,7 @@ export type SeasonPalette = {
 export const SEASONS: SeasonPalette[] = [
   {
     id: "spring",
-    label: "Primavera",
+    label: "Spring",
     accent: "#76c487",
     keyboardBase: "#7bc98c",
     particle: "rgba(228, 255, 220, 0.72)",
@@ -30,7 +30,7 @@ export const SEASONS: SeasonPalette[] = [
   },
   {
     id: "summer",
-    label: "Verano",
+    label: "Summer",
     accent: "#ff9c2f",
     keyboardBase: "#ffaa42",
     particle: "rgba(255, 240, 180, 0.78)",
@@ -38,7 +38,7 @@ export const SEASONS: SeasonPalette[] = [
   },
   {
     id: "autumn",
-    label: "Otoño",
+    label: "Autumn",
     accent: "#e07230",
     keyboardBase: "#d4682a",
     particle: "rgba(255, 190, 140, 0.7)",
@@ -46,7 +46,7 @@ export const SEASONS: SeasonPalette[] = [
   },
   {
     id: "winter",
-    label: "Invierno",
+    label: "Winter",
     accent: "#7aa6d0",
     keyboardBase: "#6cadef",
     particle: "rgba(220, 235, 252, 0.75)",

@@ -12,7 +12,7 @@ import ProjectModal, {
 } from "@/components/ProjectModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
-import { SKILLS_FLAT } from "@/lib/skills";
+import { SKILL_CATEGORIES, SKILLS_FLAT } from "@/lib/skills";
 
 const EMAIL = "shubhammittal0610@gmail.com";
 
@@ -23,14 +23,46 @@ type Localised = { en: string };
 
 type Project = ProjectDetail & {
   align: "left" | "right";
-  section: "project1" | "project2";
+  section: "project1" | "project2" | "project3";
 };
 
 const projects: Project[] = [
   {
     num: "01",
     name: {
+      en: "RecoveryPilot",
+    },
+    badge: {
+      en: "Razorpay AI Buildathon 2026 · Sep 2026",
+    },
+    stack: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "Groq",
+      "scikit-learn",
+      "Razorpay API",
+    ],
+    desc: {
+      en: "An agentic payment-recovery pipeline (5-state machine) diagnosing failed Razorpay payments via LLM reasoning, calibrated ML scoring, deterministic safety guardrails, and a SHA-256 hash-chained audit trail.",
+    },
+    details: {
+      en: "• Built an agentic payment-recovery pipeline (5-state machine) that diagnoses failed Razorpay payments via an LLM reasoning over a real historical evidence table and an ML advisory score, executing bounded recovery actions through the live Razorpay Orders API (test mode) with zero fabricated confidence scores.\n\n• Enforced deterministic safety guardrails (max-attempt limits, manual-review thresholds) in code — independent of and overriding the LLM — and implemented a SHA-256 hash-chained audit trail with a verification endpoint, cryptographically proving no decision record was ever tampered with.\n\n• Engineered a leakage-free dual-dataset pipeline (2,000 historical + 300 live records, per-cell n ≥ 30 guarantees) to train a logistic regression recoverability model, achieving a 53% measured recovery rate on a live batch with full auditability.",
+    },
+    url: "https://recovery-pilot-six.vercel.app",
+    github: "https://github.com/shubham-x06/RecoveryPilot",
+    media: [],
+    highlights: ["python", "fastapi", "nextdotjs", "googlegemini"],
+    align: "left",
+    section: "project1",
+  },
+  {
+    num: "02",
+    name: {
       en: "LeetCode AI: Socratic Interview Simulator",
+    },
+    badge: {
+      en: "Dec 2025",
     },
     stack: [
       "TypeScript",
@@ -42,44 +74,48 @@ const projects: Project[] = [
       "GraphQL API",
     ],
     desc: {
-      en: "A full-stack Chrome extension (Manifest V3) with a web dashboard featuring an AI-powered DSA interview simulator.",
+      en: "A full-stack Chrome extension (Manifest V3) and web dashboard featuring a 60-minute Socratic AI DSA interview simulator.",
     },
     details: {
-      en: "A full-stack Chrome extension (Manifest V3) with a web dashboard. Features a cookie-bridge auth system for cross-domain session sync, a 60-minute AI interview simulator using the LeetCode GraphQL API with parallelized fetching (40% latency reduction), a sliding-window context manager, hyper-strict JSON parser with recursive fallbacks, and a dynamic recommendation engine that parses submission history to surface weak DSA domains.",
+      en: "• Developed a full-stack Chrome extension (Manifest V3) and dashboard, implementing a cookie-bridge authentication system for seamless cross-domain session synchronization between browser and web.\n\n• Built an AI Interview Simulator orchestrating 60-minute timed assessments, utilizing the LeetCode GraphQL API with parallelized fetching via Promise.all to reduce latency by 40%.\n\n• Optimized system reliability with a sliding-window context manager and a hyper-strict JSON parser with recursive fallbacks, improving LLM response relevance and preventing UI crashes.",
     },
-    url: "https://leetcode-ai-extension-gold.vercel.app/",
+    url: "https://leetcode-ai-extension-gold.vercel.app",
     github: "https://github.com/shubham-x06/leetcode_ai_extension",
     media: [],
     highlights: ["typescript", "react", "nodedotjs", "mongodb", "googlegemini"],
-    align: "left",
-    section: "project1",
+    align: "right",
+    section: "project2",
   },
   {
-    num: "02",
+    num: "03",
     name: {
       en: "AI-Powered Logging Ecosystem",
+    },
+    badge: {
+      en: "March 2026",
     },
     stack: [
       "Java",
       "Spring Boot",
-      "Docker",
       "Groq",
-      "Picocli",
       "NPM Publishing",
-      "Distributed Systems",
+      "Docker",
+      "Docker Compose",
+      "Picocli",
     ],
     desc: {
-      en: "A high-throughput, thread-safe async logging engine featuring a real-time AI debugging pipeline.",
+      en: "A high-throughput, thread-safe asynchronous logging engine featuring a real-time AI debugging pipeline and centralized log-aggregation dashboard.",
     },
     details: {
-      en: "A high-throughput, thread-safe async logging engine using the Producer-Consumer pattern and BlockingQueue for zero-loss log ingestion across distributed microservices. Includes a real-time AI debugging pipeline with Java's WatchService and Groq LLaMA-3 (60% MTTR reduction), a production NPM package (`@shubhammittal/custom-logger-client`), and full Docker + Docker Compose containerization with a centralized Spring Boot dashboard.",
+      en: "• Architected a high-throughput, thread-safe asynchronous logging engine using the Producer-Consumer pattern and BlockingQueue, ensuring zero-loss log ingestion across distributed microservices.\n\n• Engineered a real-time AI debugging pipeline utilizing Java's WatchService and Groq LLaMA-3, reducing debugging MTTR by 60% through automated root-cause analysis and streaming fixes.\n\n• Published a production-ready client to NPM (@shubhammittal/custom-logger-client) and containerized the full stack with Docker Compose for a centralized log-aggregation dashboard.",
     },
+    url: "https://custom-logger.onrender.com",
     github: "https://github.com/shubham-x06/custom-logger",
     npm: "https://www.npmjs.com/package/@shubhammittal/custom-logger-client",
     media: [],
-    highlights: ["openjdk", "springboot", "docker", "git", "googlegemini"],
-    align: "right",
-    section: "project2",
+    highlights: ["openjdk", "springboot", "docker", "nodedotjs", "googlegemini"],
+    align: "left",
+    section: "project3",
   },
 ];
 
@@ -93,40 +129,45 @@ const experiences: Array<{
   stack: string[];
 }> = [
   {
-    role: { en: "Member, CP Wing" },
-    company: "Axios — Technical Club, IIIT Lucknow",
-    period: { en: "Oct 2024 — Present" },
+    role: { en: "Overall Lead" },
+    company: "Google Developer Groups (GDG) — IIIT Lucknow",
+    period: { en: "June 2026 — Present" },
     location: { en: "Lucknow, India" },
     summary: {
-      en: "Axios is the official technical club of IIIT Lucknow. As part of the CP wing, I drive the problem-solving and algorithmic programming culture on campus.",
+      en: "Leading the Google Developer Groups chapter at IIIT Lucknow, fostering a hands-on engineering and open-source developer community on campus.",
     },
     bullets: [
       {
-        en: "Conducted hands-on DSA workshops and mentored juniors for global coding contests.",
+        en: "Directing technical sessions, developer workshops, and campus engineering initiatives across web, cloud, and AI tracks.",
       },
       {
-        en: "Curated problem sets and moderated campus-wide competitive programming contests.",
+        en: "Coordinating student engineering teams and mentoring peers on building production-ready projects and open-source contributions.",
+      },
+    ],
+    stack: [
+      "Leadership",
+      "Community Building",
+      "Technical Workshops",
+      "Developer Ecosystem",
+    ],
+  },
+  {
+    role: { en: "Coordinator, Competitive Programming Wing" },
+    company: "Axios — Technical Club, IIIT Lucknow",
+    period: { en: "Oct 2025 — Present" },
+    location: { en: "Lucknow, India" },
+    summary: {
+      en: "Coordinating the Competitive Programming Wing of Axios, IIIT Lucknow's official technical club, driving algorithmic problem-solving culture on campus.",
+    },
+    bullets: [
+      {
+        en: "Conducting hands-on DSA workshops and mentoring juniors for global coding contests.",
+      },
+      {
+        en: "Curating problem sets and organizing campus-wide competitive programming contests.",
       },
     ],
     stack: ["C++", "Algorithms", "Data Structures", "Mentoring"],
-  },
-  {
-    role: { en: "Active Member" },
-    company: "Seraphim — Social Awareness Club, IIIT Lucknow",
-    period: { en: "Oct 2024 — Present" },
-    location: { en: "Lucknow, India" },
-    summary: {
-      en: "Seraphim promotes social responsibility and coordinates awareness and social welfare campaigns on campus and local areas.",
-    },
-    bullets: [
-      {
-        en: "Coordinated charity drives and community events for social welfare and basic education.",
-      },
-      {
-        en: "Led health and sustainability awareness initiatives inside the university campus.",
-      },
-    ],
-    stack: ["Leadership", "Community Relations", "Event Coordination"],
   },
 ];
 
@@ -378,7 +419,7 @@ export default function Home() {
             data-kb-section="stack"
             className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
           >
-            <div className="relative md:h-[150vh]">
+            <div className="relative md:h-[120vh]">
               <div className="md:sticky md:top-28 text-center">
                 <Reveal>
                   <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
@@ -424,6 +465,34 @@ export default function Home() {
                   ))}
                 </div>
               )}
+            </div>
+
+            {/* Full categorized skills breakdown synced with resume */}
+            <div className="relative z-10 max-w-5xl mx-auto mt-10 md:mt-0 grid grid-cols-1 md:grid-cols-6 gap-4 pointer-events-auto">
+              {SKILL_CATEGORIES.map((category, idx) => (
+                <Reveal
+                  key={category.title}
+                  delay={idx * 70}
+                  className={`rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-5 shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)] ${
+                    idx < 3 ? "md:col-span-2" : "md:col-span-3"
+                  }`}
+                >
+                  <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-ice-400 mb-3">
+                    {category.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {category.items.map((item) => (
+                      <span
+                        key={item}
+                        data-cursor="hover"
+                        className="frost-chip"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </section>
 
@@ -526,25 +595,70 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <div className="relative z-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 pointer-events-auto">
+            <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 pointer-events-auto">
               <Reveal
-                delay={100}
+                delay={80}
                 className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 flex flex-col justify-between shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
               >
                 <div>
-                  <h3 className="text-xl font-bold text-ice-50 tracking-tight mb-2">
-                    Codeforces
-                  </h3>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h3 className="text-xl font-bold text-ice-50 tracking-tight">
+                      LeetCode
+                    </h3>
+                    <a
+                      href="https://leetcode.com/u/FRshubham/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="hover"
+                      className="text-xs font-mono text-ice-400 hover:text-ice-100 transition-colors"
+                      aria-label="LeetCode Profile"
+                    >
+                      @FRshubham ↗
+                    </a>
+                  </div>
                   <p className="text-ice-300 text-sm leading-relaxed">
-                    Specialist rank with active participation in algorithms and global contests.
+                    Knight badge in rated algorithmic contests across global weekly &amp; biweekly rounds.
                   </p>
                 </div>
                 <div className="mt-6 flex flex-col gap-1">
-                  <span className="text-3xl font-extrabold text-ice-100 font-mono">1544</span>
+                  <span className="text-3xl font-extrabold text-ice-100 font-mono">1967</span>
                   <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Max Rating</span>
                   <div className="h-px bg-ice-800/40 my-2" />
-                  <span className="text-lg font-bold text-ice-200">1000+ Problems</span>
-                  <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Solved</span>
+                  <span className="text-lg font-bold text-ice-200">Knight · Top 3.05%</span>
+                  <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Global Ranking</span>
+                </div>
+              </Reveal>
+
+              <Reveal
+                delay={140}
+                className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 flex flex-col justify-between shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h3 className="text-xl font-bold text-ice-50 tracking-tight">
+                      Codeforces
+                    </h3>
+                    <a
+                      href="https://codeforces.com/profile/FRshubham"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="hover"
+                      className="text-xs font-mono text-ice-400 hover:text-ice-100 transition-colors"
+                      aria-label="Codeforces Profile"
+                    >
+                      @FRshubham ↗
+                    </a>
+                  </div>
+                  <p className="text-ice-300 text-sm leading-relaxed">
+                    Expert rank with consistent performance in rated algorithmic rounds.
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-col gap-1">
+                  <span className="text-3xl font-extrabold text-ice-100 font-mono">1629</span>
+                  <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Max Rating</span>
+                  <div className="h-px bg-ice-800/40 my-2" />
+                  <span className="text-lg font-bold text-ice-200">Expert</span>
+                  <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Peak Title</span>
                 </div>
               </Reveal>
 
@@ -557,11 +671,11 @@ export default function Home() {
                     CodeChef
                   </h3>
                   <p className="text-ice-300 text-sm leading-relaxed">
-                    3-Star coder competing regularly in global programming division rounds.
+                    3-Star Rated coder competing regularly in global programming division rounds.
                   </p>
                 </div>
                 <div className="mt-6 flex flex-col gap-1">
-                  <span className="text-3xl font-extrabold text-ice-100 font-mono">1615</span>
+                  <span className="text-3xl font-extrabold text-ice-100 font-mono">1680</span>
                   <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Max Rating</span>
                   <div className="h-px bg-ice-800/40 my-2" />
                   <span className="text-lg font-bold text-ice-200">Rank 140</span>
@@ -570,25 +684,93 @@ export default function Home() {
               </Reveal>
 
               <Reveal
-                delay={300}
+                delay={240}
+                className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 flex flex-col justify-between shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h3 className="text-xl font-bold text-ice-50 tracking-tight">
+                      Open Source
+                    </h3>
+                    <a
+                      href="https://github.com/search?q=author%3Ashubham-x06+is%3Apr+is%3Amerged&type=pullrequests"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="hover"
+                      className="text-xs font-mono text-ice-400 hover:text-ice-100 transition-colors"
+                      aria-label="Merged Pull Requests on GitHub"
+                    >
+                      View PRs ↗
+                    </a>
+                  </div>
+                  <p className="text-ice-300 text-sm leading-relaxed">
+                    Contributing production fixes and features across OneBusAway, Kiwix, and P4lang.
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-col gap-1">
+                  <span className="text-3xl font-extrabold text-ice-100 font-mono">15</span>
+                  <span className="text-xs uppercase tracking-wider text-ice-400 font-medium">Merged PRs</span>
+                  <div className="h-px bg-ice-800/40 my-2" />
+                  <span className="text-sm font-semibold text-ice-200">OneBusAway · Kiwix · P4lang</span>
+                </div>
+              </Reveal>
+
+              <Reveal
+                delay={280}
                 className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 flex flex-col justify-between shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
               >
                 <div>
                   <h3 className="text-xl font-bold text-ice-50 tracking-tight mb-2">
-                    Key Milestones
+                    Hackathons
                   </h3>
                   <ul className="space-y-3 mt-4 text-sm text-ice-200">
                     <li className="flex gap-2.5 items-start">
                       <span className="mt-[0.55em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                      <span><strong>JEE Main:</strong> 99.06 Percentile (Top 1%) of 1.5M+ candidates</span>
+                      <span>
+                        <strong>Goldman Sachs India Hackathon 2026:</strong>{" "}
+                        Secured Top 10% rank (CS track) nationwide
+                      </span>
                     </li>
                     <li className="flex gap-2.5 items-start">
                       <span className="mt-[0.55em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                      <span><strong>SpeedForces IIITL:</strong> 2nd place in coding marathon</span>
+                      <span>
+                        <strong>HackVega 2.0:</strong>{" "}
+                        Finalist in the national-level hackathon
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </Reveal>
+
+              <Reveal
+                delay={320}
+                className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 flex flex-col justify-between shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
+              >
+                <div>
+                  <h3 className="text-xl font-bold text-ice-50 tracking-tight mb-2">
+                    Problem Solving &amp; Campus
+                  </h3>
+                  <ul className="space-y-3 mt-4 text-sm text-ice-200">
+                    <li className="flex gap-2.5 items-start">
+                      <span className="mt-[0.55em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
+                      <span>
+                        <strong>2000+ Problems:</strong>{" "}
+                        Solved across LeetCode, Codeforces, CodeChef &amp; other coding platforms
+                      </span>
                     </li>
                     <li className="flex gap-2.5 items-start">
                       <span className="mt-[0.55em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                      <span><strong>Hackofiesta 6.1 IIITL:</strong> Winner of &apos;Best Idea&apos; award</span>
+                      <span>
+                        <strong>SpeedForces (IIIT Lucknow):</strong>{" "}
+                        2nd position in coding marathon
+                      </span>
+                    </li>
+                    <li className="flex gap-2.5 items-start">
+                      <span className="mt-[0.55em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
+                      <span>
+                        <strong>Hackofiesta 6.1 (IIIT Lucknow):</strong>{" "}
+                        Best Idea winner
+                      </span>
                     </li>
                   </ul>
                 </div>
@@ -722,7 +904,7 @@ export default function Home() {
                           LET&apos;S TALK CODE.
                         </h2>
                         <p className="text-ice-200 text-sm sm:text-base leading-relaxed mb-8">
-                          I am currently available for freelance work and open to full-time opportunities.
+                          Open to software engineering &amp; AI opportunities, impactful collaborations, and full-time or internship roles.
                         </p>
                       </div>
 
@@ -748,7 +930,7 @@ export default function Home() {
                             </svg>
                           </span>
                           <span className="text-ice-50 font-medium text-sm sm:text-base">
-                            Remote / Earth
+                            Lucknow, India · Remote
                           </span>
                         </div>
                       </div>
@@ -792,7 +974,10 @@ export default function Home() {
                     <form onSubmit={handleTransmit} className="border border-ink-3 rounded-xl p-5 sm:p-6 bg-ink-2/30 flex flex-col gap-4">
                       
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-widest text-ice-400 mb-1.5 font-mono">
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-[10px] font-bold uppercase tracking-widest text-ice-400 mb-1.5 font-mono"
+                        >
                           Identity
                         </label>
                         <input
@@ -805,7 +990,10 @@ export default function Home() {
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-widest text-ice-400 mb-1.5 font-mono">
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-[10px] font-bold uppercase tracking-widest text-ice-400 mb-1.5 font-mono"
+                        >
                           Coordinates
                         </label>
                         <input
@@ -818,7 +1006,10 @@ export default function Home() {
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-widest text-ice-400 mb-1.5 font-mono">
+                        <label
+                          htmlFor="contact-message"
+                          className="block text-[10px] font-bold uppercase tracking-widest text-ice-400 mb-1.5 font-mono"
+                        >
                           Transmission
                         </label>
                         <textarea

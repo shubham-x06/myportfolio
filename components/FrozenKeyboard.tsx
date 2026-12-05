@@ -95,6 +95,16 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posZ: 0,
     scale: 0.85,
   },
+  // Project 3 — text is left-aligned, keyboard returns to the RIGHT near "03".
+  project3: {
+    yaw: -0.25,
+    pitch: 0.72,
+    roll: 0.22,
+    posX: 1.5,
+    posY: 0.2,
+    posZ: 0,
+    scale: 0.85,
+  },
   // Contact — mirrors the hero pose (same yaw/pitch/roll and scale) but
   // pushed to the right so the "¿Hablamos?" copy can sit on the left. The
   // Keyboard component also reuses the hero-style cinematic idle swing

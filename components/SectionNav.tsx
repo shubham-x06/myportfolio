@@ -19,6 +19,7 @@ export default function SectionNav() {
     { id: "achievements", label: t("nav.achievements") },
     { id: "project1", label: `${t("nav.project")} 01` },
     { id: "project2", label: `${t("nav.project")} 02` },
+    { id: "project3", label: `${t("nav.project")} 03` },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -30,23 +31,27 @@ export default function SectionNav() {
       "achievements",
       "project1",
       "project2",
+      "project3",
       "contact",
     ];
     const els = ids.map((id) =>
       document.querySelector<HTMLElement>(`[data-kb-section="${id}"]`)
     );
+    const visibility = new Map<string, number>();
     const obs = new IntersectionObserver(
       (entries) => {
-        let best: { id: string; ratio: number } | null = null;
         for (const entry of entries) {
           const id = (entry.target as HTMLElement).dataset.kbSection;
           if (!id) continue;
-          const ratio = entry.intersectionRatio;
+          visibility.set(id, entry.intersectionRatio);
+        }
+        let best: { id: string; ratio: number } | null = null;
+        for (const [id, ratio] of visibility) {
           if (!best || ratio > best.ratio) best = { id, ratio };
         }
         if (best && best.ratio > 0) setActive(best.id);
       },
-      { threshold: [0.25, 0.5, 0.75] }
+      { threshold: [0, 0.25, 0.5, 0.75, 1] }
     );
     for (const el of els) if (el) obs.observe(el);
     return () => obs.disconnect();

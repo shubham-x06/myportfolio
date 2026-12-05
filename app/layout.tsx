@@ -25,12 +25,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Shubham Mittal — Full-Stack Developer & Competitive Programmer",
   description:
-    "Portfolio inmersivo de Shubham Mittal — Full-Stack Developer & Competitive Programmer. Experiencias web 3D con Next.js y React Three Fiber.",
+    "Interactive 3D portfolio of Shubham Mittal — B.Tech CSB student at IIIT Lucknow building distributed systems, agentic AI pipelines, and full-stack applications.",
   authors: [{ name: "Shubham Mittal" }],
   openGraph: {
     title: "Shubham Mittal — Full-Stack Developer & Competitive Programmer",
     description:
-      "Portfolio inmersivo con escena 3D interactiva. Next.js, React Three Fiber, GLSL.",
+      "Interactive 3D portfolio built with Next.js, React Three Fiber, and Tailwind CSS — showcasing distributed systems, agentic AI, and full-stack projects.",
     type: "website",
     locale: "en_US",
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shubham Mittal — Full-Stack Developer & Competitive Programmer",
     description:
-      "Portfolio inmersivo con escena 3D interactiva. Next.js, React Three Fiber, GLSL.",
+      "Interactive 3D portfolio built with Next.js, React Three Fiber, and Tailwind CSS — showcasing distributed systems, agentic AI, and full-stack projects.",
   },
 };
 
@@ -54,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >

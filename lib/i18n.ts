@@ -46,7 +46,7 @@ export const DICT = {
       en: "Full-Stack Developer & Competitive Programmer.",
     },
     tagline: {
-      en: "B.Tech student at IIIT Lucknow, focused on building high-performance distributed systems and AI solutions.",
+      en: "B.Tech CSB student (9.0 GPA) at IIIT Lucknow, building distributed systems, agentic AI pipelines, and full-stack products.",
     },
     cv: { en: "Download CV" },
     hire: { en: "Contact me" },
@@ -73,7 +73,7 @@ export const DICT = {
   achievements: {
     title: { en: "Achievements" },
     subtitle: {
-      en: "Competitive programming stats and academic milestones.",
+      en: "Competitive programming ratings, hackathons, and open-source milestones.",
     },
   },
   projects: {
@@ -109,28 +109,31 @@ export const DICT = {
         en: "Robust, typed, and the backbone of enterprise systems.",
       },
       python: {
-        en: "Clean syntax, ideal for scripting and AI.",
+        en: "Clean syntax, ideal for backend services, ML, and AI.",
       },
       typescript: {
         en: "JavaScript with types to prevent surprises.",
       },
-      javascript: {
-        en: "The language of the web. Flexible and dynamic.",
+      go: {
+        en: "Fast, concurrent systems programming built for cloud scale.",
       },
       react: {
         en: "Dynamic components and fluid interfaces.",
       },
+      nextdotjs: {
+        en: "Full-stack React framework for production web apps.",
+      },
       nodedotjs: {
         en: "Fast JavaScript on the server environment.",
       },
-      express: {
-        en: "Minimalist microframework for fast APIs.",
+      fastapi: {
+        en: "High-performance async Python APIs with typed validation.",
       },
       springboot: {
         en: "The enterprise standard for Java microservices.",
       },
-      vite: {
-        en: "The modern, ultra-fast frontend bundler.",
+      postgresql: {
+        en: "Reliable relational storage with ACID guarantees.",
       },
       mongodb: {
         en: "Flexible NoSQL document database.",
@@ -138,14 +141,11 @@ export const DICT = {
       docker: {
         en: "Consistent containers from local to production.",
       },
-      git: {
-        en: "The ultimate version control system.",
+      googlecloud: {
+        en: "Scalable cloud infrastructure and services on GCP.",
       },
       googlegemini: {
-        en: "Google's state-of-the-art language models.",
-      },
-      vercel: {
-        en: "Instant deployments and Edge optimization.",
+        en: "Agentic AI reasoning and multimodal LLM workflows.",
       },
     },
   },
